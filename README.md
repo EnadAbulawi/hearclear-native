@@ -1,5 +1,7 @@
 # HearClear Native
 
+![HearClear Native — offline listening for Android, illustrated with a phone, a hearing aid, and a sound wave](docs/social/hearclear-native-cover.png)
+
 [العربية](#arabic) · [English](#english) · [Screenshots / صور التطبيق](#screenshots)
 
 <a id="arabic"></a>
