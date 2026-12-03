@@ -1,5 +1,25 @@
 # Test report
 
+## Version 1.2.0 · Cellular call handling
+
+Android 12 and newer can observe cellular call state after the user grants Phone permission. The foreground service pauses its microphone and playback on ringing or off-hook. Audio mode and focus changes are additional signals. If Phone permission is denied or monitoring is unavailable, pausing at the first ring is unverified. Calls in WhatsApp and similar apps may not trigger the same signals.
+
+Automatic recovery waits for an idle cellular call state, a normal audio mode, and a matching Starkey hearing-aid route. Ambiguous device labels, a disconnect, and manual stop leave playback paused or stopped. The existing gain and digital limit settings apply.
+
+Local checks passed. The Android Gradle unit test task passed all 13 JUnit tests. Flutter analysis found no issues, and 10 Flutter unit and widget tests passed. The JUnit tests exercise the recovery policy and route identity without Android call hardware.
+
+The OPPO CPH2217 was available over ADB during the source checks, and Android listed only its earpiece, speaker, and telephony output. The following changed-app scenarios were not run on the OPPO and Starkey:
+
+| Hardware scenario | Result |
+| --- | --- |
+| Incoming call answered | Not run |
+| Incoming call rejected | Not run |
+| Missed incoming call | Not run |
+| Outgoing cellular call | Not run |
+| Call and recovery while the screen is locked | Not run |
+| Starkey disconnected during the call | Not run |
+| Stop pressed before call end | Not run |
+
 ## Version 1.1.1
 
 - Flutter analysis passed. Nine Flutter tests and nine Kotlin tests passed.

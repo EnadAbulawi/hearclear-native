@@ -2,7 +2,15 @@ import 'package:flutter/services.dart';
 
 import '../features/listening/models/listening_settings.dart';
 
-enum SessionState { idle, starting, listening, muted, paused }
+enum SessionState {
+  idle,
+  starting,
+  listening,
+  muted,
+  paused,
+  callPaused,
+  callWaiting,
+}
 
 class AudioDevice {
   AudioDevice.from(Map<String, Object?> raw)
@@ -23,6 +31,9 @@ class AudioStatus {
     : state = enumValue(SessionState.values, raw['state'], SessionState.idle),
       error = raw['error'] is String ? raw['error'] as String : null,
       micGranted = raw['micGranted'] == true,
+      cellularSupported = raw['cellularSupported'] == true,
+      cellularPermission = raw['cellularPermission'] == true,
+      cellularMonitoring = raw['cellularMonitoring'] == true,
       batteryExempt = raw['batteryExempt'] == true,
       resumeReady = raw['resumeReady'] == true,
       resumeOutputAvailable = raw['resumeOutputAvailable'] == true,
@@ -43,6 +54,7 @@ class AudioStatus {
 
   final SessionState state;
   final bool micGranted;
+  final bool cellularSupported, cellularPermission, cellularMonitoring;
   final bool batteryExempt, resumeReady, resumeOutputAvailable;
   final String? resumeOutputName;
   final List<AudioDevice> outputs;

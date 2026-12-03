@@ -15,10 +15,12 @@ internal class Loopback(
     private val output: AudioDeviceInfo,
     private val initial: Tuning,
     initiallyMuted: Boolean,
+    private val requireStarkey: Boolean,
     private val onFailure: (String) -> Unit,
     private val onRunning: (AudioDeviceInfo, AudioDeviceInfo) -> Unit,
 ) {
     private val control = Any()
+    private val expectedOutput = output.identity()
     @Volatile private var stopped = false
     @Volatile private var muted = initiallyMuted
     @Volatile private var muteGeneration = 0
@@ -188,7 +190,10 @@ internal class Loopback(
                     if (mic.activeRecordingConfiguration?.isClientSilenced == true) {
                         throw AudioFailure("micUnavailable")
                     }
-                    if (actualOutput?.id == output.id && actualInput?.id == input.id) {
+                    if (actualOutput?.id == output.id && actualOutput.type == output.type &&
+                        (!requireStarkey || actualOutput.isStarkeyRoute() &&
+                            expectedOutput.matches(actualOutput.identity(), disconnected = false)) &&
+                        actualInput?.id == input.id) {
                         confirmed = true
                         val verifiedOut = actualOutput
                         val verifiedIn = actualInput
@@ -238,7 +243,8 @@ internal class Loopback(
                     if (!stopped) {
                         actualOutput = player.routedDevice
                         actualInput = mic.routedDevice
-                        val wrongOutput = actualOutput != null && actualOutput.id != output.id
+                        val wrongOutput = actualOutput != null &&
+                            (actualOutput.id != output.id || actualOutput.type != output.type)
                         val wrongInput = actualInput != null && actualInput.id != input.id
                         val routesVerified = actualOutput != null && actualInput != null
                         val priming = generation != muteGeneration ||
@@ -288,6 +294,11 @@ internal class Loopback(
                 }
             }
         } finally {
+            buffer.fill(0)
+            alignedDry.fill(0)
+            dryPrevious.fill(0)
+            dryOlder.fill(0)
+            cleaned.fill(0f)
             noise?.close()
             mic.unregisterAudioRecordingCallback(recordingCallback)
             player.removeOnRoutingChangedListener(routeListener)

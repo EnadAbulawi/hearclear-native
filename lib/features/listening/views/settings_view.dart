@@ -333,8 +333,8 @@ class AboutView extends StatelessWidget {
         Text(
           label(
             context,
-            'Version 1.1.1 · Android listening utility',
-            'الإصدار ١٫١٫١ · أداة استماع لأندرويد',
+            'Version 1.2.0 · Android listening utility',
+            'الإصدار ١٫٢٫٠ · أداة استماع لأندرويد',
           ),
         ),
         SectionTitle(label(context, 'Privacy', 'الخصوصية')),

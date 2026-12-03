@@ -73,6 +73,8 @@ internal class NoiseWorker {
             failed = true
         } finally {
             if (handle != 0L) destroy(handle)
+            input.fill(0)
+            output.fill(0f)
         }
     }
 

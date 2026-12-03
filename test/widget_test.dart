@@ -72,6 +72,23 @@ Future<(ListeningController, TestBridge)> mounted(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('shows call pause and keeps stop available', (tester) async {
+    final (_, bridge) = await mounted(tester);
+    bridge.changes.add(
+      AudioStatus.from({
+        ...bridge.snapshot('callPaused'),
+        'resumeOutputName': 'Starkey',
+      }),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Listening paused during the call'), findsOneWidget);
+    expect(find.text('Resume listening'), findsNothing);
+    await tester.tap(find.text('Stop listening'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ready to listen'), findsOneWidget);
+    expect(bridge.commands, contains('stop'));
+  });
+
   testWidgets('reconnection enables manual resume without starting by itself', (
     tester,
   ) async {

@@ -19,6 +19,9 @@ class HomeView extends GetView<ListeningController> {
     final audio = controller.audio;
     final active = status.state != SessionState.idle;
     final paused = status.state == SessionState.paused;
+    final callHold =
+        status.state == SessionState.callPaused ||
+        status.state == SessionState.callWaiting;
     final muted = status.state == SessionState.muted;
     final canMute = status.state == SessionState.listening || muted;
     final error = controller.error.value ?? status.error;
@@ -69,7 +72,7 @@ class HomeView extends GetView<ListeningController> {
               ),
               const SizedBox(height: 6),
               Text(
-                (paused ? status.resumeOutputName : device?.name) ??
+                (paused || callHold ? status.resumeOutputName : device?.name) ??
                     label(
                       context,
                       'Choose an audio output to begin.',
@@ -111,7 +114,7 @@ class HomeView extends GetView<ListeningController> {
                     ),
                   ),
                 )
-              else
+              else if (!callHold)
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
@@ -159,6 +162,29 @@ class HomeView extends GetView<ListeningController> {
             ],
           ),
         ),
+        if (status.cellularSupported &&
+            (!status.cellularPermission ||
+                active && !status.cellularMonitoring))
+          ListTile(
+            leading: const Icon(Icons.phone_outlined),
+            title: Text(
+              label(
+                context,
+                'Cellular call detection',
+                'اكتشاف مكالمات الشريحة',
+              ),
+            ),
+            subtitle: Text(
+              label(
+                context,
+                'Pausing at the first ring is not guaranteed while cellular monitoring is unavailable.',
+                'التعليق من أول رنّة غير مضمون ما دام رصد مكالمات الشريحة غير متاح.',
+              ),
+            ),
+            onTap: status.cellularPermission
+                ? null
+                : controller.requestCallPermission,
+          ),
         if (error != null)
           Padding(
             padding: const EdgeInsets.only(top: 12),

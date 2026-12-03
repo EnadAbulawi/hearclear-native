@@ -16,6 +16,12 @@ internal fun Device.identity() = OutputIdentity(id, type, address.takeIf {
         it != "00:00:00:00:00:00" && it != "02:00:00:00:00:00"
 } ?: "")
 
+internal fun Device.isStarkeyRoute(): Boolean =
+    (type == Device.TYPE_HEARING_AID || type == Device.TYPE_BLE_HEADSET) &&
+        productName.toString().let {
+            it.contains("Starkey", ignoreCase = true) || it.contains("Evolv AI", ignoreCase = true)
+        }
+
 object Routes {
     fun outputs(manager: AudioManager): List<Device> =
         manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).filter { allowed(it.type) }

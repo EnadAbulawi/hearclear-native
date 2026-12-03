@@ -14,6 +14,22 @@ const _strings = <String, (String, String)>{
   'listening': ('Listening', 'الاستماع نشط'),
   'muted': ('Output muted', 'الصوت مكتوم'),
   'paused': ('Listening paused', 'الاستماع متوقف مؤقتًا'),
+  'callPaused': (
+    'Listening paused during the call',
+    'الاستماع متوقف أثناء المكالمة',
+  ),
+  'callWaiting': (
+    'Checking the hearing aid after the call',
+    'جارٍ التحقق من السماعة بعد المكالمة',
+  ),
+  'callRouteUnverified': (
+    'Could not verify the Starkey output. Listening remains paused.',
+    'تعذّر التحقق من مخرج Starkey. الاستماع ما زال متوقفًا.',
+  ),
+  'callFocusUnavailable': (
+    'Audio is not ready after the call. Resume when available.',
+    'الصوت غير جاهز بعد المكالمة. استأنف الاستماع عند توفره.',
+  ),
   'fast': ('Fast', 'سريع'),
   'balanced': ('Balanced', 'متوازن'),
   'clarity': ('Enhanced clarity', 'وضوح محسّن'),

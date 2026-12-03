@@ -156,6 +156,7 @@ class ListeningController extends GetxController {
   }
 
   Future<void> batterySettings() async => _command('batterySettings');
+  Future<void> requestCallPermission() async => _command('callPermission');
 
   Map<String, Object?> get _audioPayload => {
     ...audio.toMap(),

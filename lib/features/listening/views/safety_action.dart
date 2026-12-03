@@ -20,6 +20,8 @@ class SafetyAction extends GetView<ListeningController> {
       ),
       SessionState.starting ||
       SessionState.muted ||
+      SessionState.callPaused ||
+      SessionState.callWaiting ||
       SessionState.paused => IconButton(
         tooltip: label(context, 'Stop listening', 'أوقف الاستماع'),
         color: Theme.of(context).colorScheme.error,

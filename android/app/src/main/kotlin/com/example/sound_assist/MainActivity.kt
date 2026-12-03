@@ -39,6 +39,9 @@ class MainActivity : FlutterActivity() {
 
     private fun snapshot() = ListeningService.snapshot(this) + mapOf(
         "micGranted" to (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED),
+        "cellularSupported" to (Build.VERSION.SDK_INT >= 31 &&
+            packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)),
+        "cellularPermission" to (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED),
         "batteryExempt" to getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName),
     )
 
@@ -109,6 +112,13 @@ class MainActivity : FlutterActivity() {
                     if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 43)
                     result.success(null)
                 }
+                "callPermission" -> {
+                    if (Build.VERSION.SDK_INT >= 31 &&
+                        checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), CALL_STATE)
+                    }
+                    result.success(null)
+                }
                 "appSettings" -> {
                     startActivity(appSettingsIntent())
                     result.success(null)
@@ -152,6 +162,7 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         resumed = true
+        ListeningService.current?.updateCallMonitoring()
         resumeFromNotification(intent)
     }
 
@@ -190,6 +201,7 @@ class MainActivity : FlutterActivity() {
             permission?.success(results.firstOrNull() == PackageManager.PERMISSION_GRANTED)
             permission = null
         }
+        if (requestCode == CALL_STATE) ListeningService.current?.updateCallMonitoring()
     }
 
     @Deprecated("FlutterActivity uses the platform activity result callback.")
@@ -218,5 +230,6 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val MIC = 41
         private const val EXPORT = 42
+        private const val CALL_STATE = 44
     }
 }

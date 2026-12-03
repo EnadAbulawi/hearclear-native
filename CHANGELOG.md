@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Pause native microphone capture and playback during cellular calls on Android 12 and newer when Phone permission is granted. Use audio mode and focus as additional signals.
+- Show when listening is paused during a call and when the service is checking the hearing-aid route after the call.
+- Resume automatically only for a previously active session after the calls end, audio mode returns to normal, and Android confirms the approved Starkey output. A disconnect or manual stop prevents automatic resume.
+
 ## 1.1.1
 
 - Default to Arabic and remembering the preferred output for new settings. Existing language and output preferences carry over.
